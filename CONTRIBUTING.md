@@ -25,6 +25,7 @@ To try a change, install the new `.vsix` file, or open the folder in Visual Stud
 | `src/completion.js` | Suggestions |
 | `src/extension.js` | Connects these with Visual Studio Code |
 | `syntaxes/` | Highlighting |
+| `notepad++/` | Files for Notepad++. Made by `tools/notepad++.js`; do not edit by hand |
 | `data/scripts.json` | Words of the game. Made by the script below; do not edit by hand |
 
 ## After a game update
@@ -34,5 +35,6 @@ This needs the installed game and Python 3:
 ```
 python tools/schema.py "<ProjectZomboid>/projectzomboid.jar" 42.23.0 schema.json
 node tools/update-data.js "<ProjectZomboid>/media/scripts" schema.json
+node tools/notepad++.js
 npm test
 ```

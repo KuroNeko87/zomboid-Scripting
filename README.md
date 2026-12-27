@@ -43,6 +43,10 @@ Words are colored by their place, so the same word can be an item tag, a recipe 
 
 If you have version 0.2 or older, uninstall it first.
 
+## Notepad++
+
+There is a smaller version for Notepad++ in the folder [notepad++](https://github.com/KuroNeko87/zomboid-scripting/tree/main/notepad%2B%2B). It has highlighting, folding and word suggestions, but no error checking.
+
 ## Usage
 
 Open a mod folder. Every `.txt` file inside `media/scripts` is recognized as a script. For a script somewhere else, click **Plain Text** in the status bar and choose **Zomboid Scripting**.

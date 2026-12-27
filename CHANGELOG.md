@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added highlighting and word suggestions for Notepad++.
+
 ## 0.3.0
 
 - Added auto-completion, with word lists from build 42.23.
