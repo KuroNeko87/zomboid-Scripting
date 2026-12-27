@@ -1,0 +1,475 @@
+{
+    "scopeName": "source.zomboid",
+    "patterns": [
+        {
+            "include": "#comment"
+        },
+        {
+            "include": "#slashes"
+        },
+        {
+            "include": "#recipe"
+        },
+        {
+            "include": "#ingredients"
+        },
+        {
+            "include": "#item"
+        },
+        {
+            "include": "#property"
+        },
+        {
+            "include": "#ingredient"
+        },
+        {
+            "include": "#block"
+        },
+        {
+            "include": "#values"
+        }
+    ],
+    "repository": {
+        "comment": {
+            "name": "comment.block.zomboid",
+            "begin": "/\\*",
+            "end": "\\*/",
+            "patterns": [
+                {
+                    "include": "#comment"
+                }
+            ]
+        },
+        "slashes": {
+            "name": "invalid.illegal.comment.zomboid",
+            "match": "(?<=^|\\s)//.*$"
+        },
+        "recipe": {
+            "begin": "(?i)\\b(craftRecipe)\\b(?=[^=,;{}\\]]*(?:\\{|$))",
+            "end": "(?<=\\})|(?=[=,;\\]}])",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.name.function.scripttype.zomboid"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#comment"
+                },
+                {
+                    "begin": "\\{",
+                    "end": "\\}",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "name": "meta.recipe.zomboid",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#slashes"
+                        },
+                        {
+                            "include": "#ingredients"
+                        },
+                        {
+                            "include": "#recipeProperty"
+                        },
+                        {
+                            "include": "#property"
+                        },
+                        {
+                            "include": "#block"
+                        },
+                        {
+                            "include": "#values"
+                        }
+                    ]
+                },
+                {
+                    "name": "entity.name.type.zomboid",
+                    "match": "[\\w.-]+"
+                }
+            ]
+        },
+        "ingredients": {
+            "begin": "(?i)\\b(inputs|outputs)\\b(?=[^=,;{}\\]]*(?:\\{|$))",
+            "end": "(?<=\\})|(?=[=,;\\]}])",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.name.function.scripttype.zomboid"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#comment"
+                },
+                {
+                    "begin": "\\{",
+                    "end": "\\}",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "name": "meta.ingredients.zomboid",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#slashes"
+                        },
+                        {
+                            "include": "#ingredient"
+                        },
+                        {
+                            "include": "#values"
+                        }
+                    ]
+                },
+                {
+                    "name": "entity.name.type.zomboid",
+                    "match": "[\\w.-]+"
+                }
+            ]
+        },
+        "item": {
+            "begin": "(?i)\\b(item(?!\\s+[\\d.]))\\b(?=[^=,;{}\\]]*(?:\\{|$))",
+            "end": "(?<=\\})|(?=[=,;\\]}])",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.name.function.scripttype.zomboid"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#comment"
+                },
+                {
+                    "begin": "\\{",
+                    "end": "\\}",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "name": "meta.item.zomboid",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#slashes"
+                        },
+                        {
+                            "include": "#itemProperty"
+                        },
+                        {
+                            "include": "#property"
+                        },
+                        {
+                            "include": "#block"
+                        },
+                        {
+                            "include": "#values"
+                        }
+                    ]
+                },
+                {
+                    "name": "entity.name.type.zomboid",
+                    "match": "[\\w.-]+"
+                }
+            ]
+        },
+        "block": {
+            "begin": "(?i)\\b([a-z_]\\w*)\\b(?=[^=,;{}\\]]*(?:\\{|$))",
+            "end": "(?<=\\})|(?=[=,;\\]}])",
+            "beginCaptures": {
+                "1": {
+                    "name": "entity.name.function.scripttype.zomboid"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#comment"
+                },
+                {
+                    "begin": "\\{",
+                    "end": "\\}",
+                    "beginCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "name": "meta.block.zomboid",
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "include": "#slashes"
+                        },
+                        {
+                            "include": "#recipe"
+                        },
+                        {
+                            "include": "#ingredients"
+                        },
+                        {
+                            "include": "#item"
+                        },
+                        {
+                            "include": "#property"
+                        },
+                        {
+                            "include": "#ingredient"
+                        },
+                        {
+                            "include": "#block"
+                        },
+                        {
+                            "include": "#values"
+                        }
+                    ]
+                },
+                {
+                    "name": "entity.name.type.zomboid",
+                    "match": "[\\w.-]+"
+                }
+            ]
+        },
+        "recipeProperty": {
+            "patterns": [
+                {
+                    "begin": "(?i)(?<![\\w.])(Tags)\\s*(=)",
+                    "end": "(?=[,{}])",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.parameter.zomboid"
+                        },
+                        "2": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "name": "keyword.control.recipetag.zomboid",
+                            "match": "[\\w:-]+"
+                        }
+                    ]
+                },
+                {
+                    "begin": "(?i)(?<![\\w.])(timedAction)\\s*(=)",
+                    "end": "(?=[,{}])",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.parameter.zomboid"
+                        },
+                        "2": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "name": "entity.name.function.timedAction.zomboid",
+                            "match": "\\w+"
+                        }
+                    ]
+                },
+                {
+                    "begin": "(?i)(?<![\\w.])(SkillRequired|xpAward|AutoLearnAll|AutoLearnAny|ResearchAll|ResearchAny)\\s*(=)",
+                    "end": "(?=[,{}])",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "keyword.control.parameter.zomboid"
+                        },
+                        "2": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "name": "keyword.control.skill.zomboid",
+                            "match": "[A-Za-z]\\w*"
+                        },
+                        {
+                            "include": "#values"
+                        }
+                    ]
+                }
+            ]
+        },
+        "itemProperty": {
+            "begin": "(?i)(?<![\\w.])(Tags)\\s*(=)",
+            "end": "(?=[,{}])",
+            "beginCaptures": {
+                "1": {
+                    "name": "keyword.control.parameter.zomboid"
+                },
+                "2": {
+                    "name": "punctuation.separator.zomboid"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#comment"
+                },
+                {
+                    "name": "entity.name.function.itemtag.zomboid",
+                    "match": "[\\w:-]+"
+                }
+            ]
+        },
+        "property": {
+            "begin": "(?i)(?<![\\w.])([\\w.!]+)\\s*(=)",
+            "end": "(?=[,{}])",
+            "beginCaptures": {
+                "1": {
+                    "name": "keyword.control.parameter.zomboid"
+                },
+                "2": {
+                    "name": "punctuation.separator.zomboid"
+                }
+            },
+            "patterns": [
+                {
+                    "include": "#comment"
+                },
+                {
+                    "include": "#values"
+                }
+            ]
+        },
+        "ingredient": {
+            "patterns": [
+                {
+                    "name": "entity.name.function.inputtype.zomboid",
+                    "match": "(?i)(?<![\\w.])[+-]?(?:item|fluid|energy)(?=\\s+[\\d.])"
+                },
+                {
+                    "begin": "(?i)\\b(tags)\\s*(\\[)",
+                    "end": "\\]",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.function.itemmodifier.zomboid"
+                        },
+                        "2": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "name": "entity.name.function.itemtag.zomboid",
+                            "match": "[\\w:-]+"
+                        }
+                    ]
+                },
+                {
+                    "begin": "(?i)\\b(flags)\\s*(\\[)",
+                    "end": "\\]",
+                    "beginCaptures": {
+                        "1": {
+                            "name": "entity.name.function.itemmodifier.zomboid"
+                        },
+                        "2": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "endCaptures": {
+                        "0": {
+                            "name": "punctuation.separator.zomboid"
+                        }
+                    },
+                    "patterns": [
+                        {
+                            "include": "#comment"
+                        },
+                        {
+                            "name": "entity.name.function.itemflag.zomboid",
+                            "match": "[\\w:-]+"
+                        }
+                    ]
+                },
+                {
+                    "name": "entity.name.function.itemmodifier.zomboid",
+                    "match": "(?i)\\b(?:mappers|categories)(?=\\s*\\[)"
+                },
+                {
+                    "match": "(?i)\\b(mode|mapper)(:)(\\w+)",
+                    "captures": {
+                        "1": {
+                            "name": "entity.name.function.itemmodifier.zomboid"
+                        },
+                        "2": {
+                            "name": "punctuation.separator.zomboid"
+                        },
+                        "3": {
+                            "name": "entity.name.function.itemmode.zomboid"
+                        }
+                    }
+                }
+            ]
+        },
+        "values": {
+            "patterns": [
+                {
+                    "name": "constant.language.boolean.zomboid",
+                    "match": "(?i)\\b(?:true|false)\\b(?!\\s*=)"
+                },
+                {
+                    "name": "constant.numeric.zomboid",
+                    "match": "(?<![\\w.])[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)f?(?![\\w.])"
+                },
+                {
+                    "name": "entity.name.type.item.zomboid",
+                    "match": "(?<![\\w./\\\\])[A-Za-z_]\\w*\\.[A-Za-z0-9_][\\w-]*(?![\\w./\\\\])"
+                },
+                {
+                    "name": "punctuation.separator.zomboid",
+                    "match": "[=:;,\\[\\]{}]"
+                }
+            ]
+        }
+    }
+}

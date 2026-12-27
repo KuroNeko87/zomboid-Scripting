@@ -1,0 +1,94 @@
+{
+    "name": "zomboid-scripting",
+    "displayName": "Zomboid Scripting",
+    "description": "Syntax highlighting, error checking and auto-completion for Project Zomboid scripts (Build 42).",
+    "version": "0.3.0",
+    "publisher": "KuroNeko87",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.60.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Themes",
+        "Linters"
+    ],
+    "keywords": [
+        "project zomboid",
+        "scripting",
+        "syntax highlighting"
+    ],
+    "icon": "images/icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/KuroNeko87/zomboid-scripting.git"
+    },
+    "homepage": "https://github.com/KuroNeko87/zomboid-scripting/blob/main/README.md",
+    "bugs": {
+        "url": "https://github.com/KuroNeko87/zomboid-scripting/issues"
+    },
+    "main": "./src/extension.js",
+    "activationEvents": [
+        "onLanguage:zomboid"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "zomboid",
+                "aliases": [
+                    "Zomboid Scripting",
+                    "zomboid"
+                ],
+                "configuration": "./language-configuration.json",
+                "filenamePatterns": [
+                    "**/media/scripts/**/*.txt"
+                ]
+            }
+        ],
+        "grammars": [
+            {
+                "language": "zomboid",
+                "scopeName": "source.zomboid",
+                "path": "./syntaxes/zomboid.tmLanguage.json"
+            }
+        ],
+        "themes": [
+            {
+                "label": "Zomboid Scripting Theme",
+                "uiTheme": "vs-dark",
+                "path": "./themes/zomboid-theme.json"
+            }
+        ],
+        "configuration": {
+            "title": "Zomboid Scripting",
+            "properties": {
+                "zomboidScripting.customItemTags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "scope": "resource",
+                    "markdownDescription": "Item tags of your mods to suggest, such as `mymod:grinder`."
+                },
+                "zomboidScripting.customRecipeTags": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": [],
+                    "scope": "resource",
+                    "markdownDescription": "Recipe tags of your mods to suggest, such as `MyWorkbench`."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "test": "node --test test/*.test.js",
+        "package": "npx @vscode/vsce package"
+    },
+    "devDependencies": {
+        "vscode-oniguruma": "^2.0.1",
+        "vscode-textmate": "^9.2.0"
+    }
+}

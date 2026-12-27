@@ -1,0 +1,122 @@
+{
+    "name": "Zomboid Scripting Theme",
+    "type": "dark",
+    "colors": {
+        "editor.foreground": "#E0E0E0",
+        "editor.background": "#1E1E1E",
+        "editor.lineHighlightBackground": "#2A2A2A",
+        "editor.selectionBackground": "#264F78",
+        "editorCursor.foreground": "#A7A7A7",
+        "editorIndentGuide.background": "#3E3E3E"
+    },
+    "tokenColors": [
+        {
+            "scope": "keyword.control.parameter.zomboid",
+            "settings": {
+                "foreground": "#D19A66",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": "constant.language.boolean.zomboid",
+            "settings": {
+                "foreground": "#E06C75",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": "keyword.control.recipetag.zomboid",
+            "settings": {
+                "foreground": "#61AFEF",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": "keyword.control.skill.zomboid",
+            "settings": {
+                "foreground": "#98C379",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": "entity.name.function.timedAction.zomboid",
+            "settings": {
+                "foreground": "#C678DD",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": "entity.name.function.scripttype.zomboid",
+            "settings": {
+                "foreground": "#E5C07B"
+            }
+        },
+        {
+            "scope": "entity.name.function.itemtag.zomboid",
+            "settings": {
+                "foreground": "#56B6C2",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": "entity.name.function.itemflag.zomboid",
+            "settings": {
+                "foreground": "#D19A66"
+            }
+        },
+        {
+            "scope": "entity.name.function.itemmodifier.zomboid",
+            "settings": {
+                "foreground": "#E06C75",
+                "fontStyle": "bold"
+            }
+        },
+        {
+            "scope": "entity.name.function.itemmode.zomboid",
+            "settings": {
+                "foreground": "#61AFEF"
+            }
+        },
+        {
+            "scope": "entity.name.function.inputtype.zomboid",
+            "settings": {
+                "foreground": "#ABB2BF"
+            }
+        },
+        {
+            "scope": "punctuation.separator.zomboid",
+            "settings": {
+                "foreground": "#E0E0E0"
+            }
+        },
+        {
+            "scope": "comment.block.zomboid",
+            "settings": {
+                "foreground": "#7F848E",
+                "fontStyle": "italic"
+            }
+        },
+        {
+            "scope": "constant.numeric.zomboid",
+            "settings": {
+                "foreground": "#D19A66"
+            }
+        },
+        {
+            "scope": [
+                "entity.name.type.zomboid",
+                "entity.name.type.item.zomboid"
+            ],
+            "settings": {
+                "foreground": "#E0E0E0"
+            }
+        },
+        {
+            "scope": "invalid.illegal.comment.zomboid",
+            "settings": {
+                "foreground": "#F44747",
+                "fontStyle": "underline"
+            }
+        }
+    ]
+}
